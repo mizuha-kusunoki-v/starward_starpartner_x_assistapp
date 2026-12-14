@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "星の翼 スターパートナー X投稿申請アシスト",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "自分のX（Twitter）投稿を収集し、スターパートナー申請フォームへの転記・送信を半自動化します。",
   "icons": {
     "16": "icons/icon16.png",

@@ -6,7 +6,7 @@
 // 各質問は section.question 内の h2.question-title の「見出し文言」で
 // 完全一致マッチさせる（section全体のinnerTextには説明文も含まれ、
 // 他設問のラベルが部分文字列として紛れ込むことがあるため、部分一致は不可）。
-// (2026-09時点でブラウザ上のDOMを直接調査して確認した構造。YouTube版フォームと
+// (2026-12時点でブラウザ上のDOMを直接調査して確認した構造。YouTube版フォームと
 //  同じ部品構成。サイト側のリニューアルで変わる可能性があるため、
 //  動かなくなったらここを見直すこと)
 
@@ -103,7 +103,11 @@ function findQuestion(exactLabel: string): HTMLElement | undefined {
 function setTextField(exactLabel: string, value: string): void {
   const question = findQuestion(exactLabel);
   if (!question) throw new Error(`項目「${exactLabel}」が見つかりません`);
-  const input = question.querySelector<HTMLInputElement>("input.inputs-input, textarea");
+  // テキスト欄のクラス名は inputs-input → t-input__inner に変わった(2026-12確認)。
+  // 再び変わっても動くよう、最後は type="text" でも拾う。
+  const input =
+    question.querySelector<HTMLInputElement>("input.t-input__inner, textarea") ??
+    question.querySelector<HTMLInputElement>('input[type="text"]');
   if (!input) throw new Error(`項目「${exactLabel}」の入力欄が見つかりません`);
   setNativeValue(input, value);
 }
